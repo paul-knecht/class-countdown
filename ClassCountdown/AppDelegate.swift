@@ -107,7 +107,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Nothing new? Then leave the menu bar alone.
         if shown == lastShown { return }
         lastShown = shown
-        NSLog("ClassCountdown menu bar: %@", shown)
 
         if access == .denied {
             // Without access the app would be invisible forever, so it
