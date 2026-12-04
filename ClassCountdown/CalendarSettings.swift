@@ -37,6 +37,8 @@ enum CalendarSettings {
 
     // Creates the file with the example names, if there is none yet.
     private static func writeExampleFile() {
+        // Never replace a file that is there, even if it could not be read.
+        guard !FileManager.default.fileExists(atPath: fileURL.path) else { return }
         let folder = fileURL.deletingLastPathComponent()
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let text = "# One calendar name per line. Restart ClassCountdown after changing this file.\n"
